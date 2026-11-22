@@ -64,6 +64,14 @@ test('only the five pages and the 404 are built', () => {
   assert.deepEqual(built, Object.keys(pages).sort());
 });
 
+test('no company details while the business is not registered', () => {
+  for (const file of Object.keys(pages)) {
+    const text = read(file).replace(/<script[\s\S]*?<\/script>/g, '');
+    assert.doesNotMatch(text, /\bLtd\b|\bLimited\b|company no|registered office|registered in england/i, file);
+    assert.match(text, /Copyright © 2026 Llama Commercial\. All rights reserved\./, `${file}: footer uses the trading name`);
+  }
+});
+
 test('no forms, quote links or extra buttons', () => {
   for (const file of Object.keys(pages)) {
     const html = read(file);

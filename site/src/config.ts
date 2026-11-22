@@ -1,10 +1,11 @@
 /**
- * The only place contact and company details live.
+ * The only place contact and business details live.
+ * Llama Commercial is not a registered company yet, so the site uses the trading name only:
+ * no "Ltd", company number or registered office until those exist.
  * Every phone number and email address on the site is read from here.
  */
 export const SITE = {
   name: 'Llama Commercial',
-  legalName: 'Llama Commercial Ltd',
   tagline: 'No drama. Just Llama.',
   phone: '07000 000000', // placeholder: replace before launch
   email: 'hello@llamacommercial.co.uk',
